@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>ভাগ্য পরীক্ষা চাকা</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: repeating-linear-gradient(
+            45deg,
+            #ffffff,
+            #ffffff 10px,
+            #f7f7f7 10px,
+            #f7f7f7 20px
+        );
+    }
+
+    /* Background TOYBUR text */
+    body::before {
+        content: "TOYBUR TOYBUR TOYBUR TOYBUR TOYBUR TOYBUR TOYBUR";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        font-size: 12px;
+        opacity: 0.15;
+        writing-mode: vertical-rl;
+        line-height: 20px;
+        pointer-events: none;
+    }
+
+    #wheel {
+        margin: 40px auto;
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        border: 10px solid #333;
+        position: relative;
+        overflow: hidden;
+        transition: transform 4s ease-out;
+    }
+
+    .slice {
+        position: absolute;
+        width: 50%;
+        height: 50%;
+        background: #ffcccb;
+        transform-origin: 100% 100%;
+        border: 1px solid #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    #center {
+        position: absolute;
+        top: 145px;
+        left: 145px;
+        width: 60px;
+        height: 60px;
+        background: #ff0066;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    #counterBox {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    #winnerPage {
+        display: none;
+        margin-top: 40px;
+        font-size: 30px;
+        font-weight: bold;
+        color: #d1005b;
+        animation: pop 1s ease-out;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎯 ভাগ্য পরীক্ষা চাকা 🎯</h1>
+
+<div id="wheel">
+    <div class="slice" style="transform: rotate(0deg) skewY(-45deg); background:#ffd1dc;">ফারজানা মিম</div>
+    <div class="slice" style="transform: rotate(45deg) skewY(-45deg); background:#ffb3c6;">লামিয়া</div>
+    <div class="slice" style="transform: rotate(90deg) skewY(-45deg); background:#ffa3b1;">রাইদা</div>
+    <div class="slice" style="transform: rotate(135deg) skewY(-45deg); background:#ffccd5;">সুইটি</div>
+    <div class="slice" style="transform: rotate(180deg) skewY(-45deg); background:#ffcce7;">রাইতা</div>
+    <div class="slice" style="transform: rotate(225deg) skewY(-45deg); background:#ff9ebb;">বর্না</div>
+    <div class="slice" style="transform: rotate(270deg) skewY(-45deg); background:#f5b7d1;">পুষ্পি</div>
+    <div class="slice" style="transform: rotate(315deg) skewY(-45deg); background:#f8c0d8;">ফারজানা মিম</div>
+</div>
+
+<div id="center">ভাগ্য পরীক্ষা</div>
+
+<div id="counterBox">ঘোরানো হয়েছে: <span id="count">0</span>/10 বার</div>
+
+<div id="winnerPage"></div>
+
+<script>
+let names = ["ফারজানা মিম","লামিয়া","রাইদা","সুইটি","রাইতা","বর্না","পুষ্পি"];
+let count = 0;
+let freq = {};
+
+// initialize frequency
+names.forEach(n => freq[n] = 0);
+
+document.getElementById("center").onclick = function () {
+    if (count >= 10) return;
+
+    let wheel = document.getElementById("wheel");
+
+    let deg = Math.floor(2000 + Math.random() * 3000);
+    wheel.style.transform = "rotate(" + deg + "deg)";
+
+    count++;
+    document.getElementById("count").textContent = count;
+
+    let picked = names[Math.floor(Math.random() * names.length)];
+    freq[picked]++;
+
+    if (count === 10) {
+        setTimeout(showWinner, 4500);
+    }
+};
+
+function showWinner() {
+    let max = 0;
+    let winner = "";
+
+    for (let n in freq) {
+        if (freq[n] > max) {
+            max = freq[n];
+            winner = n;
+        }
+    }
+
+    document.getElementById("winnerPage").style.display = "block";
+    document.getElementById("winnerPage").innerHTML =
+        `🎉 অভিনন্দন <b>${winner}</b> কে! 🏆<br><br>  
+        তিনি সবচেয়ে বেশিবার নির্বাচিত হয়েছেন! 💖`;
+}
+</script>
+
+</body>
+</html>
